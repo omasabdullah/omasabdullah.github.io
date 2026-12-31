@@ -7,10 +7,6 @@ Static HTML, no build step. Pages are deployed from the `master` branch root by 
 ## Projects
 
 - `/` — personal page and dated updates (see below).
-- [`/disney/`](disney/) — **Twins Disney Trip 2026**, a live interactive agenda
-  and park map explorer for our Walt Disney World trip. Unlisted (`noindex` +
-  `robots.txt` disallow); see [`disney/README.md`](disney/README.md) for how to
-  edit it.
 
 ## Adding an update
 
@@ -19,15 +15,20 @@ links it from the homepage, and adds it to `sitemap.xml`:
 
 ```bash
 ./new-post.sh \
-  --date 2026-06-12 \
-  --slug halcyon-drift \
-  --headline "Launching Halcyon Drift" \
-  --title "Principal Latency Cartographer" \
-  --org "Halcyon Drift" \
-  --email omas@halcyondrift.io \
-  --phone "+1-416-555-0112" \
+  --date 2030-01-15 \
+  --slug example-update \
+  --headline "An example update" \
+  --title "Data Engineer" \
+  --org "Example Org" \
+  --email name@example.com \
+  --phone "+1-555-555-0100" \
   --summary "A short note about what I'm building."
 ```
 
 Add `--publish` to commit and push automatically. Otherwise the script just
 stages the changes for you to review.
+
+## Checking a change
+
+Run `./check.py` before you publish. It checks script syntax, links, the sitemap
+and `new-post.sh`, needs only git, bash, Node.js and Python 3, and changes nothing.
